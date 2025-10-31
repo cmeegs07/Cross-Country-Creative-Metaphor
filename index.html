@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Journey XC Course</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        .viewport {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .course-container {
+            position: absolute;
+            width: 2500px;
+            height: 3500px;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .course-map {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(139, 195, 74, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(76, 175, 80, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(139, 195, 74, 0.2) 0%, transparent 60%),
+                linear-gradient(180deg, #a8d5ba 0%, #7cb992 50%, #5a9f7a 100%);
+        }
+        
+        /* Grass texture overlay */
+        .course-map::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.02) 2px, rgba(0,0,0,0.02) 4px),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.02) 2px, rgba(0,0,0,0.02) 4px);
+            pointer-events: none;
+        }
+        
+        /* Connected winding path */
+        .path {
+            position: absolute;
+            background: linear-gradient(to bottom, #8d6e63 0%, #6d4c41 100%);
+            box-shadow: 
+                inset 0 2px 4px rgba(0,0,0,0.3),
+                0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        
+        .path::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 30px,
+                rgba(255,255,255,0.05) 30px,
+                rgba(255,255,255,0.05) 35px
+            );
+        }
+        
+        /* Vertical path from start down */
+        .path-1 { 
+            top: 180px; 
+            left: 400px; 
+            width: 80px;
+            height: 550px; 
+            border-radius: 40px 40px 0 0;
+        }
+        
+        /* Curve right */
+        .path-2 { 
+            top: 650px; 
+            left: 400px; 
+            width: 700px; 
+            height: 80px; 
+            border-radius: 0 40px 40px 0;
+        }
+        
+        /* Down again */
+        .path-3 { 
+            top: 650px; 
+            left: 1020px; 
+            width: 80px;
+            height: 700px; 
+            border-radius: 0 0 40px 40px;
+        }
+        
+        /* Curve left */
+        .path-4 { 
+            top: 1270px; 
+            left: 500px; 
+            width: 600px; 
+            height: 80px; 
+            border-radius: 40px 0 0 40px;
+        }
+        
+        /* Down to checkpoint 4 */
+        .path-5 { 
+            top: 1270px; 
+            left: 500px; 
+            width: 80px;
+            height: 650px; 
+            border-radius: 0 0 40px 40px;
+        }
+        
+        /* Final stretch right */
+        .path-6 {
+            top: 1840px;
+            left: 500px;
+            width: 700px;
+            height: 80px;
+            border-radius: 0 40px 40px 0;
+        }
+        
+        /* Final descent to finish */
+        .path-7 {
+            top: 1840px;
+            left: 1120px;
+            width: 80px;
+            height: 750px;
+            border-radius: 0 0 40px 40px;
+        }
+        
+        /* Decorative bushes */
+        .bush {
+            position: absolute;
+            width: 70px;
+            height: 50px;
+            background: radial-gradient(circle, #2e7d32 0%, #1b5e20 100%);
+            border-radius: 50% 50% 45% 45%;
+            z-index: 2;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .bush::before {
+            content: '';
+            position: absolute;
+            width: 45px;
+            height: 35px;
+            background: radial-gradient(circle, #388e3c 0%, #2e7d32 100%);
+            border-radius: 50%;
+            top: -12px;
+            left: 12px;
+        }
+        
+        /* Trees with more detail */
+        .tree {
+            position: absolute;
+            width: 60px;
+            height: 90px;
+            z-index: 2;
+        }
+        
+        .tree::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 22px;
+            width: 16px;
+            height: 40px;
+            background: linear-gradient(to right, #5d4037 0%, #4e342e 100%);
+            border-radius: 8px;
+            box-shadow: inset -2px 0 4px rgba(0,0,0,0.3);
+        }
+        
+        .tree::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 8px;
+            width: 45px;
+            height: 45px;
+            background: radial-gradient(circle, #43a047 0%, #2e7d32 100%);
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        /* Checkpoint stations */
+        .checkpoint {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 8px 16px rgba(0,0,0,0.3));
+        }
+        
+        .checkpoint:hover {
+            transform: scale(1.15) translateY(-5px);
+            filter: drop-shadow(0 12px 24px rgba(0,0,0,0.4));
+        }
+        
+        .checkpoint-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 6px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+            font-size: 16px;
+            padding: 15px;
+            box-sizing: border-box;
+            box-shadow: 
+                0 8px 24px rgba(0,0,0,0.3),
+                inset 0 2px 4px rgba(255,255,255,0.2);
+            position: relative;
+        }
+        
+        .checkpoint-1 .checkpoint-circle { 
+            background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%); 
+        }
+        .checkpoint-2 .checkpoint-circle { 
+            background: linear-gradient(135deg, #4ecdc4 0%, #087f8c 100%); 
+        }
+        .checkpoint-3 .checkpoint-circle { 
+            background: linear-gradient(135deg, #ffd93d 0%, #f39c12 100%); 
+        }
+        .checkpoint-4 .checkpoint-circle { 
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%); 
+        }
+        .checkpoint-5 .checkpoint-circle { 
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%); 
+        }
+        
+        .checkpoint-number {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #fff 0%, #f1f1f1 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+            border: 5px solid #333;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        /* Checkpoints along the path */
+        .checkpoint-1 { top: 150px; left: 360px; }
+        .checkpoint-2 { top: 620px; left: 1000px; }
+        .checkpoint-3 { top: 1280px; left: 1000px; }
+        .checkpoint-4 { top: 1850px; left: 460px; }
+        .checkpoint-5 { top: 2520px; left: 1100px; }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            padding: 45px;
+            border-radius: 25px;
+            max-width: 550px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            position: relative;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+        
+        .modal-content h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-weight: 700;
+            font-size: 1.8em;
+        }
+        
+        .modal-content p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 35px;
+            cursor: pointer;
+            color: #999;
+            border: none;
+            background: none;
+            transition: all 0.2s;
+        }
+        
+        .close-btn:hover {
+            color: #333;
+            transform: rotate(90deg);
+        }
+        
+        /* Flags */
+        .start-flag, .finish-flag {
+            position: absolute;
+            z-index: 5;
+        }
+        
+        .flag-pole {
+            width: 6px;
+            height: 80px;
+            background: linear-gradient(to right, #424242 0%, #212121 100%);
+            position: relative;
+            box-shadow: 2px 0 4px rgba(0,0,0,0.3);
+        }
+        
+        .flag {
+            width: 55px;
+            height: 35px;
+            position: absolute;
+            top: 10px;
+            left: 6px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+        
+        .start-flag { top: 150px; left: 500px; }
+        .start-flag .flag { 
+            background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+            clip-path: polygon(0 0, 100% 0, 85% 50%, 100% 100%, 0 100%);
+        }
+        
+        .finish-flag { top: 2520px; left: 1240px; }
+        .finish-flag .flag { 
+            background: repeating-linear-gradient(
+                45deg,
+                #000,
+                #000 12px,
+                #fff 12px,
+                #fff 24px
+            );
+            clip-path: polygon(0 0, 100% 0, 85% 50%, 100% 100%, 0 100%);
+        }
+
+        .nav-hint {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 14px;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="viewport" id="viewport">
+        <div class="course-container" id="courseContainer">
+            <div class="course-map">
+                <!-- Start Flag -->
+                <div class="start-flag">
+                    <div class="flag-pole">
+                        <div class="flag"></div>
+                    </div>
+                </div>
+                
+                <!-- Connected path segments -->
+                <div class="path path-1"></div>
+                <div class="path path-2"></div>
+                <div class="path path-3"></div>
+                <div class="path path-4"></div>
+                <div class="path path-5"></div>
+                <div class="path path-6"></div>
+                <div class="path path-7"></div>
+                
+                <!-- Decorative elements -->
+                <div class="tree" style="top: 400px; left: 600px;"></div>
+                <div class="tree" style="top: 800px; left: 250px;"></div>
+                <div class="tree" style="top: 1200px; left: 1300px;"></div>
+                <div class="tree" style="top: 1700px; left: 800px;"></div>
+                <div class="tree" style="top: 2100px; left: 1500px;"></div>
+                <div class="tree" style="top: 500px; left: 1400px;"></div>
+                <div class="tree" style="top: 2500px; left: 600px;"></div>
+                <div class="tree" style="top: 300px; left: 900px;"></div>
+                
+                <div class="bush" style="top: 450px; left: 1200px;"></div>
+                <div class="bush" style="top: 950px; left: 500px;"></div>
+                <div class="bush" style="top: 1400px; left: 1100px;"></div>
+                <div class="bush" style="top: 1900px; left: 300px;"></div>
+                <div class="bush" style="top: 2300px; left: 1400px;"></div>
+                <div class="bush" style="top: 650px; left: 200px;"></div>
+                
+                <!-- Checkpoints -->
+                <div class="checkpoint checkpoint-1" onclick="openModal(1)">
+                    <div class="checkpoint-number">1</div>
+                    <div class="checkpoint-circle">Creativity</div>
+                </div>
+                
+                <div class="checkpoint checkpoint-2" onclick="openModal(2)">
+                    <div class="checkpoint-number">2</div>
+                    <div class="checkpoint-circle">Curiosity</div>
+                </div>
+                
+                <div class="checkpoint checkpoint-3" onclick="openModal(3)">
+                    <div class="checkpoint-number">3</div>
+                    <div class="checkpoint-circle">Creative<br>Confidence</div>
+                </div>
+                
+                <div class="checkpoint checkpoint-4" onclick="openModal(4)">
+                    <div class="checkpoint-number">4</div>
+                    <div class="checkpoint-circle">Resilience</div>
+                </div>
+                
+                <div class="checkpoint checkpoint-5" onclick="openModal(5)">
+                    <div class="checkpoint-number">5</div>
+                    <div class="checkpoint-circle">10 Days of<br>Creativity</div>
+                </div>
+                
+                <!-- Finish Flag -->
+                <div class="finish-flag">
+                    <div class="flag-pole">
+                        <div class="flag"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-hint">Click checkpoints to view • Drag to explore the course</div>
+    
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2 id="modal-title"></h2>
+            <p id="modal-text"></p>
+        </div>
+    </div>
+    
+    <script>
+        const checkpoints = {
+            1: {
+                title: "Checkpoint 1: Creativity",
+                text: "The gun has just fired—the semester has begun. As you take your first strides, you're fighting to get ahead of the pack, determined not to fall behind. We started with creativity, learning the foundation that would shape the entire semester ahead. Each step you take now sets the tone for the rest of the race. The course stretches out before you, and for now, you must keep the pace, maintain your rhythm, and carry this momentum as far as it will take you.",
+                x: 360,
+                y: 150
+            },
+            2: {
+                title: "Checkpoint 2: Curiosity",
+                text: "You've finally found your position in the pack. The initial sprint has faded, and now it's time to settle into your stride. But settling doesn't mean becoming complacent. Curiosity is what drives the creative process forward—without it, you'll never push beyond what you've already made, never question if there's a better way. As the field around you eases into rhythm, you must stay sharp. Keep fighting for position. Keep asking 'what if?' With every step, let curiosity pull you toward something greater.",
+                x: 1000,
+                y: 620
+            },
+            3: {
+                title: "Checkpoint 3: Creative Confidence",
+                text: "You're halfway through now. The runners around you are starting to fade—some falling back, their pace breaking. You pray you're not one of them. This is where creative confidence becomes everything. It's what keeps you moving when failure after failure tries to pull you down, when every prototype falls short, when doubt whispers that maybe you should stop. But entrepreneurial endeavors demand persistence. Each breath feels thinner, your lungs burning for air that doesn't seem to come. Yet you know—deep in your core—that you have a race to finish. So you push. You believe. You keep creating.",
+                x: 1000,
+                y: 1280
+            },
+            4: {
+                title: "Checkpoint 4: Resilience",
+                text: "All the training you've done begins to feel useless. You can no longer feel your muscles—they've gone numb, disconnected. Every step forward is powered by sheer will alone. This is no longer about talent or natural ability. It's pure passion now, raw and unfiltered. Without resilience, creation is impossible. The greatest inventors aren't those who succeed on the first try—they're the ones who fail the most and possess the grit to rise again, to try once more. The finish line is roughly 800 meters away. You can see it in the distance. This is it. You have to move now.",
+                x: 460,
+                y: 1850
+            },
+            5: {
+                title: "Checkpoint 5: 10 Days of Creativity Project",
+                text: "You’ve made it. The roar of the crowd fades behind you, and all that remains is the sound of your breath, steady and victorious. The finish chute is in sight, but right now—right here—you finally get to feel the weight of your journey. Every stride, every stumble, every spark of doubt and burst of inspiration has led you to this moment.\n\nThe 10 Days of Creativity wasn’t just a project. It was your final surge, your kick to the finish, the stretch where leg fatigue turns to fire and heart takes the lead. You pushed through when your mind begged for rest, and you created not because you had to, but because something inside you refused to stop.\n\nNow, you cross the line. The work is done. The rhythm of effort settles, replaced with something deeper—a pride earned, not given. You didn’t just complete the race. You proved you were built for it.\n\nWelcome to the finish. Breathe it in. You are a creator, and every step was worth it.",
+                x: 1100,
+                y: 2520
+            }
+        };
+        
+        function openModal(checkpointNum) {
+            const modal = document.getElementById('modal');
+            const title = document.getElementById('modal-title');
+            const text = document.getElementById('modal-text');
+            
+            title.textContent = checkpoints[checkpointNum].title;
+            text.textContent = checkpoints[checkpointNum].text;
+            
+            modal.classList.add('active');
+            
+            // Center on the checkpoint
+            centerOnCheckpoint(checkpointNum);
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+        
+        function centerOnCheckpoint(num) {
+            const container = document.getElementById('courseContainer');
+            const viewport = document.getElementById('viewport');
+            const checkpoint = checkpoints[num];
+            
+            const centerX = checkpoint.x + 70; // checkpoint width/2
+            const centerY = checkpoint.y + 70; // checkpoint height/2
+            
+            const viewportWidth = viewport.offsetWidth;
+            const viewportHeight = viewport.offsetHeight;
+            
+            const translateX = (viewportWidth / 2) - centerX;
+            const translateY = (viewportHeight / 2) - centerY;
+            
+            container.style.transform = `translate(${translateX}px, ${translateY}px)`;
+        }
+        
+        // Dragging functionality
+        let isDragging = false;
+        let startX, startY, currentX = 0, currentY = 0;
+        
+        const container = document.getElementById('courseContainer');
+        const viewport = document.getElementById('viewport');
+        
+        viewport.addEventListener('mousedown', (e) => {
+            if (e.target.closest('.checkpoint') || e.target.closest('.modal')) return;
+            isDragging = true;
+            startX = e.clientX - currentX;
+            startY = e.clientY - currentY;
+            container.style.transition = 'none';
+        });
+        
+        viewport.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            currentX = e.clientX - startX;
+            currentY = e.clientY - startY;
+            
+            // Constrain movement
+            const maxX = 0;
+            const maxY = 0;
+            const minX = -(2500 - viewport.offsetWidth);
+            const minY = -(3500 - viewport.offsetHeight);
+            
+            currentX = Math.max(minX, Math.min(maxX, currentX));
+            currentY = Math.max(minY, Math.min(maxY, currentY));
+            
+            container.style.transform = `translate(${currentX}px, ${currentY}px)`;
+        });
+        
+        viewport.addEventListener('mouseup', () => {
+            isDragging = false;
+            container.style.transition = 'transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+        });
+        
+        viewport.addEventListener('mouseleave', () => {
+            isDragging = false;
+            container.style.transition = 'transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+        });
+        
+        // Touch support
+        viewport.addEventListener('touchstart', (e) => {
+            if (e.target.closest('.checkpoint') || e.target.closest('.modal')) return;
+            isDragging = true;
+            startX = e.touches[0].clientX - currentX;
+            startY = e.touches[0].clientY - currentY;
+            container.style.transition = 'none';
+        });
+        
+        viewport.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            currentX = e.touches[0].clientX - startX;
+            currentY = e.touches[0].clientY - startY;
+            
+            const maxX = 0;
+            const maxY = 0;
+            const minX = -(2500 - viewport.offsetWidth);
+            const minY = -(3500 - viewport.offsetHeight);
+            
+            currentX = Math.max(minX, Math.min(maxX, currentX));
+            currentY = Math.max(minY, Math.min(maxY, currentY));
+            
+            container.style.transform = `translate(${currentX}px, ${currentY}px)`;
+        });
+        
+        viewport.addEventListener('touchend', () => {
+            isDragging = false;
+            container.style.transition = 'transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+        });
+        
+        // Close modal when clicking outside
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // Start at checkpoint 1
+        setTimeout(() => centerOnCheckpoint(1), 100);
+    </script>
+</body>
+</html>
